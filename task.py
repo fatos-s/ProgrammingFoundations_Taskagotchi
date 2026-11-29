@@ -93,4 +93,6 @@ def delete_task(tasks):
 
         except ValueError:
             print("Please enter a valid number.")
-            
+
+def filter_tasks_by_size(tasks):
+    """US-11: Filter open tasks by size."""
