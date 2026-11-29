@@ -296,7 +296,7 @@ All console prompts are centralized here to prevent uncaught runtime errors and 
     * `S`: Espresso (+10 XP, +10% Caffeine)
     * `M`: Latte (+25 XP, +20% Caffeine)
     * `L`: Frappe (+50 XP, +35% Caffeine)
-    * `XL`: Cold Brew (+100 XP, +50% Caffeine)
+  
     Instead of hardcoding comparisons, the console prompt dynamically generates allowed choices (`"/".join(SIZE_INFO.keys())`) and loops with `.strip().upper()`. If new sizes are introduced, the prompt and validation update automatically without touching task logic.
 
 * **Defensive Number Input (`ask_number`)**:
@@ -349,7 +349,7 @@ Following the feedback from our coaching session with Philip, the storage archit
 **Hierarchical Schema (data/save.json)**
 The JSON structure follows the hierarchical design demonstrated during coaching, separating user credentials, task entities, and virtual companion state:
 {
-  "username": "Player",
+  "username": "Team D",
   "tasks": [
     {
       "id": 1,
@@ -376,7 +376,7 @@ The JSON structure follows the hierarchical design demonstrated during coaching,
 tasks (List of Dictionaries):
 id (int): Sequential task identifier.
 title (str): Sanitized task description.
-size (str): Drink category mapped to SIZE_INFO (S, M, L, XL).
+size (str): Drink category mapped to SIZE_INFO (S, M, L,).
 done (bool): Boolean flag indicating completion status (false for open, true for completed).
 taskagotchi (Dictionary):
 name (str): Companion nickname.
