@@ -15,7 +15,7 @@ MENU_WIDTH = 78
 def print_menu(data):
     """Display the official Taskagotchi interactive console menu."""
     print("\n" + "=" * MENU_WIDTH)
-    print("👾 TASKAGOTCHI 👾".center(MENU_WIDTH))
+    print("👾 TASKAGOTCHI 👾".center(MENU_WIDTH - 3))
     print("=" * MENU_WIDTH)
     open_count = task.count_open_tasks(data["tasks"])
     print(f"Open tasks: {open_count}".center(MENU_WIDTH))
@@ -26,7 +26,7 @@ def print_menu(data):
     print("  0) Save & quit")
     print("=" * MENU_WIDTH)
 
-def main(data):
+def main():
     """Main application loop managing game state and user navigation."""
     
     print("\nStarting Taskagotchi...")
@@ -86,5 +86,5 @@ def main(data):
             # Pending connection: task.show_completed_tasks(data)
 
 if __name__ == "__main__":
-    main('data')
+    main()
 
