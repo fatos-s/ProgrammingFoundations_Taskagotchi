@@ -10,22 +10,18 @@ import task
 from storage import load_game_data, save_game_data
 from user_input import ask_number
 
+MENU_WIDTH = 78
+
 def print_menu():
     """Display the official Taskagotchi interactive console menu."""
-    print("\n" + "=" * 45)
-    print("              👾 TASKAGOTCHI 👾")
-    print("=" * 45)
-    print("  1) Show tasks")
-    print("  2) Add task")
-    print("  3) Finish task (feed!)")
-    print("  4) Delete task")
-    print("  5) Check on buddy")
-    print("  6) Pet buddy")
-    print("  7) Edit task")
-    print("  8) Filter tasks by size")
-    print("  9) Completed tasks")
+    print("\n" + "=" * MENU_WIDTH)
+    print("👾 TASKAGOTCHI 👾".center(MENU_WIDTH))
+    print("=" * MENU_WIDTH)
+    print(f"  {'1) Show tasks':<26} {'2) Add task':<26} {'3) Finish task (feed!)':<26}")
+    print(f"  {'4) Delete task':<26} {'5) Check on buddy':<26} {'6) Pet buddy)':<26}")
+    print(f"  {'7) Edit task':<26} {'8) Filter tasks by size':<26} {'9) Completed tasks':<26}")
     print("  0) Save & quit")
-    print("=" * 45)
+    print("=" * MENU_WIDTH)
 
 def main():
     """Main application loop managing game state and user navigation."""
@@ -50,7 +46,7 @@ def main():
 
     while True:
         print_menu()
-        choice = ask_number("Select an option (0-9): ", 0, 9)
+        choice = ask_number("  Select an option (0-9): ", 0, 9)
 
         if choice == 0:
             print("\nSaving your progress...")
