@@ -113,3 +113,7 @@ def filter_tasks_by_size(tasks):
         for number, task in enumerate(matching_tasks, start=1):
             size_info = SIZE_INFO[task["size"]]
             print(f"{number}. {task['title']}")
+
+def count_open_tasks(tasks):
+    """Returns how many taks are still open"""
+    return len([task for task in tasks if not task["done"]])

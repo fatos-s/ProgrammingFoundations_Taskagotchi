@@ -12,18 +12,21 @@ from user_input import ask_number
 
 MENU_WIDTH = 78
 
-def print_menu():
+def print_menu(data):
     """Display the official Taskagotchi interactive console menu."""
     print("\n" + "=" * MENU_WIDTH)
     print("👾 TASKAGOTCHI 👾".center(MENU_WIDTH))
     print("=" * MENU_WIDTH)
+    open_count = task.count_open_tasks(data["tasks"])
+    print(f"Open tasks: {open_count}".center(MENU_WIDTH))
+    print("-" * MENU_WIDTH)
     print(f"  {'1) Show tasks':<26} {'2) Add task':<26} {'3) Finish task (feed!)':<26}")
-    print(f"  {'4) Delete task':<26} {'5) Check on buddy':<26} {'6) Pet buddy)':<26}")
+    print(f"  {'4) Delete task':<26} {'5) Check on buddy':<26} {'6) Pet buddy':<26}")
     print(f"  {'7) Edit task':<26} {'8) Filter tasks by size':<26} {'9) Completed tasks':<26}")
     print("  0) Save & quit")
     print("=" * MENU_WIDTH)
 
-def main():
+def main(data):
     """Main application loop managing game state and user navigation."""
     
     print("\nStarting Taskagotchi...")
@@ -45,7 +48,7 @@ def main():
     print(f"Welcome back, {username}! Your buddy {buddy_name} is waiting for you.")
 
     while True:
-        print_menu()
+        print_menu(data)
         choice = ask_number("  Select an option (0-9): ", 0, 9)
 
         if choice == 0:
@@ -83,5 +86,5 @@ def main():
             # Pending connection: task.show_completed_tasks(data)
 
 if __name__ == "__main__":
-    main()
+    main('data')
 
