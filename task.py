@@ -105,9 +105,10 @@ def filter_tasks_by_size(tasks):
         print("Invalid size. Please choose S, M or L.")
 
     matching_tasks = [task for task in tasks if not task["done"] and task["size"] == size]
-        
+
+   
     if not matching_tasks:
-        print(f"You don't have any {SIZE_INFO[size]['name']} Tasks curretly open")
+        print(f"You don't have any {SIZE_INFO[size]['name']} ({size}) Tasks curretly open")
     else: 
         for number, task in enumerate(matching_tasks, start=1):
             size_info = SIZE_INFO[task["size"]]
