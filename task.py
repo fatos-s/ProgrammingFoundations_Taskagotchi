@@ -96,3 +96,15 @@ def delete_task(tasks):
 
 def filter_tasks_by_size(tasks):
     """US-11: Filter open tasks by size."""
+
+    while True:
+        size = input("Enter task size you want to filter: ").strip() .upper()
+
+        if size in SIZE_INFO:
+            break
+        print("Invalid size. Please choose S, M or L.")
+
+    matching_tasks = [task for task in tasks if not task["done"] and task["size"] == size]
+        
+    if not matching_tasks:
+        print(f"You don't have any {SIZE_INFO[size]['name']} Tasks curretly open")
