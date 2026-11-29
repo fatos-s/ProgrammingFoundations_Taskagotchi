@@ -27,14 +27,24 @@ def print_menu():
     print("=" * 45)
 
 def main():
-    
     """Main application loop managing game state and user navigation."""
     
     print("\nStarting Taskagotchi...")
     data = load_game_data()
-    #“Using .get() to avoid a KeyError when a dictionary key is missing
-    username = data.get("username", "Player")
-    buddy_name = data.get("taskgochi", {}).get("name", "Bean")
+    
+    # Onboarding: Name coffee buddy on first start if not configured
+    buddy = data.setdefault("taskgochi", {})
+    if "name" not in buddy or buddy.get("name") == "Bean":
+        print("\n--- Welcome to Taskagotchi! ---")
+        prompt = "Name your coffee buddy (press Enter for 'Bean'): "
+        chosen_name = input(prompt).strip()
+        buddy["name"] = chosen_name or "Bean"
+        save_game_data(data)
+        print(f"Awesome! Your buddy is named {buddy['name']}!\n")
+
+    # Using .get() to avoid a KeyError when a dictionary key is missing
+    username = data.get("username", "Team D")
+    buddy_name = buddy.get("name", "Bean")
     print(f"Welcome back, {username}! Your buddy {buddy_name} is waiting for you.")
 
     while True:
@@ -50,11 +60,9 @@ def main():
         elif choice == 1:
             print("\n[Option 1] Show tasks selected (connecting to task.py)...")
             # Pending connection: task.show_tasks(data.get("tasks", []))
-
         elif choice == 2:
             print("\n[Option 2] Add task selected (connecting to task.py)...")
             # Pending connection: task.add_task(data)
-
         elif choice == 3:
             print("\n[Option 3] Finish task selected...")
             # Pending connection: task.finish_task(data)
