@@ -23,7 +23,7 @@ def save_game_data(data: dict):
 def load_game_data():
     """Load state from data/save.json or return a fresh template if missing or corrupt."""
     default_state = {
-        "username": "Player",
+        "username": "Team D",
         "tasks": [],
         "taskgochi": {
             "name": "Bean",
@@ -38,7 +38,7 @@ def load_game_data():
     if not SAVE_FILE.exists():
         save_game_data(default_state)
         return default_state
-
+    
     # Read existing file with error handling
     try:
         with open(SAVE_FILE, "r", encoding="utf-8") as f:
