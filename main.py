@@ -6,6 +6,7 @@ interactive menu navigation, and module dispatching.
 """
 
 import sys
+import task
 from storage import load_game_data, save_game_data
 from user_input import ask_number
 
@@ -59,10 +60,10 @@ def main():
 
         elif choice == 1:
             print("\n[Option 1] Show tasks selected (connecting to task.py)...")
-            # Pending connection: task.show_tasks(data.get("tasks", []))
+            task.show_tasks(data["tasks"])
         elif choice == 2:
             print("\n[Option 2] Add task selected (connecting to task.py)...")
-            # Pending connection: task.add_task(data)
+            task.add_task(data["tasks"])
         elif choice == 3:
             print("\n[Option 3] Finish task selected...")
             # Pending connection: task.finish_task(data)
@@ -80,7 +81,7 @@ def main():
             # Pending connection: task.edit_task(data)
         elif choice == 8:
             print("\n[Option 8] Filter tasks selected...")
-            # Pending connection: task.filter_tasks_by_size(data)
+            task.filter_tasks_by_size(data["tasks"])
         elif choice == 9:
             print("\n[Option 9] Completed tasks selected...")
             # Pending connection: task.show_completed_tasks(data)
