@@ -7,6 +7,7 @@ interactive menu navigation, and module dispatching.
 
 import sys
 import task
+from buddy import finish_task
 from storage import load_game_data, save_game_data
 from user_input import ask_number
 
@@ -65,7 +66,7 @@ def main():
             task.add_task(data["tasks"])
         elif choice == 3:
             print("\n[Option 3] Finish task selected...")
-            # Pending connection: task.finish_task(data)
+            finish_task(data["tasks"], buddy)
         elif choice == 4:
             print("\n[Option 4] Delete task selected...")
             # Pending connection: task.delete_task(data)
@@ -83,7 +84,7 @@ def main():
             task.filter_tasks_by_size(data["tasks"])
         elif choice == 9:
             print("\n[Option 9] Completed tasks selected...")
-            # Pending connection: task.show_completed_tasks(data)
+            task.show_completed_tasks(data["tasks"])
 
 if __name__ == "__main__":
     main()
