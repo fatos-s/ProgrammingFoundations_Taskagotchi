@@ -69,7 +69,7 @@ def main():
             finish_task(data["tasks"], buddy)
         elif choice == 4:
             print("\n[Option 4] Delete task selected...")
-            # Pending connection: task.delete_task(data)
+            task.delete_task(data["tasks"])
         elif choice == 5:
             print("\n[Option 5] Check on buddy selected...")
             # Pending connection: buddy.check_buddy(data)
