@@ -117,3 +117,8 @@ def filter_tasks_by_size(tasks):
 def count_open_tasks(tasks):
     """Returns how many tasks are still open"""
     return len([task for task in tasks if not task["done"]])
+
+def show_completed_tasks(tasks):
+    """US-12 shows all completed tasks for option 9 and shows the total XP"""
+
+    matching_tasks = [task for task in tasks if task["done"]]
