@@ -122,3 +122,11 @@ def show_completed_tasks(tasks):
     """US-12 shows all completed tasks for option 9 and shows the total XP"""
 
     matching_tasks = [task for task in tasks if task["done"]]
+
+    if not matching_tasks:
+        print("none found")
+
+    else:
+        for number, task in enumerate(matching_tasks, start=1):
+                    size_info = SIZE_INFO[task["size"]]
+                    print(f"{number}. {task['title']}  ({size_info['name']}, +{size_info['xp']} XP)")
