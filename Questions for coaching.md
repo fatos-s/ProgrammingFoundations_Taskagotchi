@@ -7,13 +7,17 @@ In `main.py` there is a module `buddy` (`buddy.py`) and a variable `buddy`. The 
 ```python
 import buddy
 def main():
-    buddy = data["taskgochi"]
+    buddy = data["taskagochi"]
     buddy.finish_task(...)   # AttributeError: 'dict' object has no attribute 'finish_task'
 ```
 
 **Line:** `main.py:10` (`import buddy`), `main.py:37` (`buddy = data.setdefault(...)`), `main.py:69` (`buddy.finish_task(data)`).
 
 **Question:** What is the best way to solve this? `from buddy import finish_task`, `import buddy as buddy_module`, or renaming the variable?
+
+
+## Solution: 
+Rename the module to logic
 
 ---
 
@@ -31,6 +35,9 @@ This is not an error, but it is hard to read for beginners.
 
 **Question:** Which names do you recommend for the module, the list and a single element?
 
+## Solution
+its okay, we can keep it this way
+
 ---
 
 ## 3. Where does logic belong?
@@ -41,6 +48,9 @@ The status line in the menu (buddy data, number of open tasks) is written in `ma
 
 **Question:** Should `main.py` only coordinate, and should functions return values (`return`) instead of printing?
 
+## Solution
+decide what we want to do with it and where it should belong
+
 ---
 
 ## 4. Menu: `if/elif` or dictionary?
@@ -50,6 +60,9 @@ Our menu has ten cases (one `if` and nine `elif`), and the functions need differ
 **Line:** `main.py:55-85`.
 
 **Question:** Is `if/elif` enough for a project of this size or should we try for a more compact solution?
+
+## Solution
+not really a repitition, there are other options but we didnt have them yet so just leave it
 
 ---
 
@@ -66,4 +79,7 @@ Everyone changes `main.py`, and we work directly on `main` without branches.
 ## 6. Smaller points
 
 - `SIZE_INFO` exists twice (`task.py:2` without caffeine, `user_input.py:5` with caffeine). Where should it live?
-- The key `"taskgochi"` is misspelled but is already stored in `save.json` (`storage.py:28`, `main.py:37`). Should we fix it or leave it?
+- The key `"taskagochi"` is misspelled but is already stored in `save.json` (`storage.py:28`, `main.py:37`). Should we fix it or leave it?
+
+##
+size info should go to user input call sizeinfo in task by importing, line 18 -24 should be an own function in user input. 
