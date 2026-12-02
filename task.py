@@ -98,7 +98,7 @@ def filter_tasks_by_size(tasks):
     """US-11: Filter open tasks by size."""
 
     while True:
-        size = input("Enter task size you want to filter: ").strip() .upper()
+        size = input("Enter task size you want to filter: ").strip().upper()
 
         if size in SIZE_INFO:
             break
@@ -108,7 +108,7 @@ def filter_tasks_by_size(tasks):
 
    
     if not matching_tasks:
-        print(f"You don't have any {SIZE_INFO[size]['name']} ({size}) Tasks curretly open")
+        print(f"You don't have any {SIZE_INFO[size]['name']} ({size}) Tasks currently open")
     else: 
         for number, task in enumerate(matching_tasks, start=1):
             size_info = SIZE_INFO[task["size"]]
@@ -124,7 +124,7 @@ def show_completed_tasks(tasks):
     matching_tasks = [task for task in tasks if task["done"]]
 
     if not matching_tasks:
-        print("none found")
+        print("No completed tasks yet. Time to get some coffee")
 
     else:
         for number, task in enumerate(matching_tasks, start=1):
