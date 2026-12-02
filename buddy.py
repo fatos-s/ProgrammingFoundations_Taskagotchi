@@ -52,3 +52,61 @@ def finish_task(tasks, buddy):
     task["done"] = True
 
     feed_buddy(buddy, task["size"])
+
+
+
+# US-05: Buddy mood and appearance
+
+FACES = {
+    "hyper": ">w<",
+    "happy": "^_^",
+    "sleepy": "-_-",
+    "sad": ";_;"
+}
+
+
+def get_mood(caffeine):
+    """Determine the buddy's mood based on caffeine."""
+
+    if caffeine >= 90:
+        return "hyper"
+    elif caffeine >= 50:
+        return "happy"
+    elif caffeine >= 20:
+        return "sleepy"
+    else:
+        return "sad"
+
+
+
+def show_buddy(buddy):
+    """US-05: Display the coffee buddy and its mood."""
+
+    caffeine = buddy["caffeine"]
+    xp = buddy["experience_points"]
+    xp_needed = buddy["level"] * 50
+
+    mood = get_mood(caffeine)
+    face = FACES[mood]
+
+    print("      )  (")
+    print("     _______")
+    print(f"    | {face} |__)")
+    print("    |_______|")
+
+    print(
+        f"{buddy['name']} - Lv {buddy['level']} "
+        f"(mood: {mood})"
+    )
+
+    print(f"Caffeine [{create_bar(caffeine, 100)}] {caffeine}%")
+    print(f"XP       [{create_bar(xp, xp_needed)}] {xp}/{xp_needed}")
+
+
+def create_bar(value, maximum):
+    """Create a progress bar with 20 characters."""
+
+    filled = int(value / maximum * 20)
+    empty = 20 - filled
+
+    return "#" * filled + "-" * empty

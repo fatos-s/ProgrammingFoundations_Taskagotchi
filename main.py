@@ -7,7 +7,7 @@ interactive menu navigation, and module dispatching.
 
 import sys
 import task
-from buddy import finish_task
+from buddy import finish_task, show_buddy
 from storage import load_game_data, save_game_data
 from user_input import ask_number
 
@@ -47,7 +47,7 @@ def main():
     username = data.get("username", "Team D")
     buddy_name = buddy.get("name", "Bean")
     print(f"Welcome back, {username}! Your buddy {buddy_name} is waiting for you.")
-
+    show_buddy(buddy)
     while True:
         print_menu(data)
         choice = ask_number("  Select an option (0-9): ", 0, 9)
@@ -71,8 +71,9 @@ def main():
             print("\n[Option 4] Delete task selected...")
             task.delete_task(data["tasks"])
         elif choice == 5:
-            print("\n[Option 5] Check on buddy selected...")
-            # Pending connection: buddy.check_buddy(data)
+            print("\n--- Your Coffee Buddy ---")
+            show_buddy(buddy)
+            input("\nPress Enter to return to the menu...")        
         elif choice == 6:
             print("\n[Option 6] Pet buddy selected...")
             # Pending connection: buddy.pet_buddy(data)
