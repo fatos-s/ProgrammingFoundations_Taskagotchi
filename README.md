@@ -344,7 +344,7 @@ Following the feedback from our coaching session with Philip, the storage archit
 
 3. **Turn-based Inactivity & Caffeine Decay**: Rather than running background threads or timers, Taskagotchi evaluates time elapsed on startup and user interaction by computing:
    ```python
-   elapsed = datetime.now() - datetime.fromisoformat(taskgochi["last_caffeine"])
+   elapsed = datetime.now() - datetime.fromisoformat(taskagochi["last_caffeine"])
 
 **Hierarchical Schema (data/save.json)**
 The JSON structure follows the hierarchical design demonstrated during coaching, separating user credentials, task entities, and virtual companion state:

@@ -7,7 +7,7 @@ interactive menu navigation, and module dispatching.
 
 import sys
 import task
-from buddy import finish_task, show_buddy, greet_buddy, pet_buddy
+from buddy_logic import finish_task, show_buddy, greet_buddy, pet_buddy
 from storage import load_game_data, save_game_data
 from user_input import ask_number
 
@@ -34,7 +34,7 @@ def main():
     data = load_game_data()
     
     # Onboarding: Name coffee buddy on first start if not configured
-    buddy = data.setdefault("taskgochi", {})
+    buddy = data.setdefault("taskagochi", {})
     if "name" not in buddy or buddy.get("name") == "Bean":
         print("\n--- Welcome to Taskagotchi! ---")
         prompt = "Name your coffee buddy (press Enter for 'Bean'): "
@@ -89,6 +89,7 @@ def main():
         elif choice == 9:
             print("\n[Option 9] Completed tasks selected...")
             task.show_completed_tasks(data["tasks"])
+            input("\nPress Enter to return to the menu...")
 
 if __name__ == "__main__":
     main()
