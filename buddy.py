@@ -2,6 +2,7 @@
 from user_input import SIZE_INFO, ask_number
 from progress import add_experience
 from task import show_tasks
+import random
 
 
 def feed_buddy(buddy, size):
@@ -23,7 +24,8 @@ def feed_buddy(buddy, size):
 
     for message in messages:
         print(message)
-
+        
+    say_reaction(buddy, size)
 
 def finish_task(tasks, buddy):
     """US-04: Complete an open task and feed the buddy."""
@@ -110,3 +112,69 @@ def create_bar(value, maximum):
     empty = 20 - filled
 
     return "#" * filled + "-" * empty
+
+
+REACTIONS = {
+    "S": [
+        "Thanks a latte!",
+        "Small task, big vibes!",
+        "Espresso yourself!"
+    ],
+    "M": [
+        "A latte love for you!",
+        "Now we're brewing!",
+        "You're my favorite human!"
+    ],
+    "L": [
+        "WHOA. Frappe-sized win!",
+        "UNLIMITED COFFEE POWER!",
+        "I'm vibrating with happiness!"
+    ],
+    "hyper": [
+        "I CAN SEE THROUGH TIME!",
+        "More tasks! MORE COFFEE!"
+    ],
+    "happy": [
+        "Life is brew-tiful!",
+        "Everything is better with coffee."
+    ],
+    "sleepy": [
+        "zzz... feed me tasks...",
+        "Running on decaf vibes here..."
+    ],
+    "sad": [
+        "Where did all the coffee go?",
+        "I'm feeling depresso..."
+    ],
+    "pet": [
+        "That was brew-tiful!",
+        "You're the best!",
+        "Aww, I feel warm and fuzzy!"
+    ]
+}
+
+
+def say_reaction(buddy, category):
+    """US-06: Display a random buddy reaction."""
+
+    reaction = random.choice(REACTIONS[category])
+    print(f'{buddy["name"]} says: "{reaction}"')
+
+
+
+def greet_buddy(buddy):
+    """US-06: Greet the user based on the current mood."""
+
+    mood = get_mood(buddy["caffeine"])
+    say_reaction(buddy, mood)
+
+
+def pet_buddy(buddy):
+    """US-06: Pet the buddy and display a happy reaction."""
+
+    print("      )  (")
+    print("     _______")
+    print("    | ^_^ |__)")
+    print("    |_______|")
+
+    say_reaction(buddy, "pet")
