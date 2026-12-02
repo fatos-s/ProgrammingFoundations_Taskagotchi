@@ -1,4 +1,7 @@
-from user_input import SIZE_INFO
+
+from user_input import SIZE_INFO, ask_number
+from progress import add_experience
+from task import show_tasks
 
 
 def feed_buddy(buddy, size):
@@ -10,11 +13,17 @@ def feed_buddy(buddy, size):
         100, buddy["caffeine"] + reward["caffeine"]
     )
 
+    messages = add_experience(buddy, reward["xp"])
+
     print(
         f"You fed {buddy['name']} a {reward['name']}! "
         f"+{reward['xp']} XP, "
         f"+{reward['caffeine']}% caffeine"
     )
+
+    for message in messages:
+        print(message)
+
 
 def finish_task(tasks, buddy):
     """US-04: Complete an open task and feed the buddy."""
@@ -28,25 +37,18 @@ def finish_task(tasks, buddy):
         print("No open tasks to finish.")
         return
 
-    for number, task in enumerate(open_tasks, start=1):
-        print(f"{number}. {task['title']}")
+    show_tasks(tasks)
 
-    while True:
-        try:
-            number = int(input("Choose task (0 to cancel): "))
+    number = ask_number(
+        "Choose task (0 to cancel): ",
+        0,
+        len(open_tasks)
+    )
 
-            if number == 0:
-                return
+    if number == 0:
+        return
 
-            if 1 <= number <= len(open_tasks):
-                task = open_tasks[number - 1]
-                task["done"] = True
+    task = open_tasks[number - 1]
+    task["done"] = True
 
-                feed_buddy(buddy, task["size"])
-                return
-
-            print("Invalid task number.")
-
-        except ValueError:
-            print("Please enter a valid number.")
-
+    feed_buddy(buddy, task["size"])
