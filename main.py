@@ -8,7 +8,7 @@ interactive menu navigation, and module dispatching.
 import sys
 import task
 from buddy_logic import finish_task, show_buddy, greet_buddy, pet_buddy
-from storage import load_game_data, save_game_data
+from storage import load_game_data, save_game_data, reset_game_data
 from user_input import ask_number
 
 MENU_WIDTH = 78
@@ -25,24 +25,30 @@ def print_menu(data):
     print(f"  {'4) Delete task':<26} {'5) Check on buddy':<26} {'6) Pet buddy':<26}")
     print(f"  {'7) Edit task':<26} {'8) Filter tasks by size':<26} {'9) Completed tasks':<26}")
     print("  0) Save & quit")
+    print(" 10) Reset game")
     print("=" * MENU_WIDTH)
-
-def main():
-    """Main application loop managing game state and user navigation."""
     
-    print("\nStarting Taskagotchi...")
-    data = load_game_data()
     
-    # Onboarding: Name coffee buddy on first start if not configured
+def run_onboarding(data):
+    """Ask for the buddy's name on a new game and return the buddy."""    
     buddy = data.setdefault("taskagotchi", {})
-    if "name" not in buddy or buddy.get("name") == "Bean":
+    if buddy.get("name", "Bean") == "Bean":
         print("\n--- Welcome to Taskagotchi! ---")
         prompt = "Name your coffee buddy (press Enter for 'Bean'): "
         chosen_name = input(prompt).strip()
         buddy["name"] = chosen_name or "Bean"
         save_game_data(data)
         print(f"Awesome! Your buddy is named {buddy['name']}!\n")
+    return buddy
 
+def main():
+    """Main application loop managing game state and user navigation."""
+    
+    print("\nStarting Taskagotchi...")
+    data = load_game_data()
+    buddy = run_onboarding(data)
+   
+    
     # Using .get() to avoid a KeyError when a dictionary key is missing
     username = data.get("username", "Team D")
     buddy_name = buddy.get("name", "Bean")
@@ -53,7 +59,7 @@ def main():
     
     while True:
         print_menu(data)
-        choice = ask_number("  Select an option (0-9): ", 0, 9)
+        choice = ask_number("  Select an option (0-10): ", 0, 10)
 
         if choice == 0:
             print("\nSaving your progress...")
@@ -90,6 +96,15 @@ def main():
             print("\n[Option 9] Completed tasks selected...")
             task.show_completed_tasks(data["tasks"])
             input("\nPress Enter to return to the menu...")
+        elif choice == 10:
+            if input("Reset all data? (y/n): ").strip().lower() == "y":
+                data = reset_game_data()
+                buddy = run_onboarding(data)
+                show_buddy(buddy)
+                greet_buddy(buddy)
+                
+                
+          
 
 if __name__ == "__main__":
     main()
