@@ -1,6 +1,5 @@
 
 from user_input import SIZE_INFO, ask_number
-from progress import add_experience
 from task import show_tasks
 import random
 
