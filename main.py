@@ -70,6 +70,7 @@ def main():
         elif choice == 1:
             print("\n[Option 1] Show tasks selected (connecting to task.py)...")
             task.show_tasks(data["tasks"])
+            input("\nPress Enter to return to the menu...")
         elif choice == 2:
             print("\n[Option 2] Add task selected (connecting to task.py)...")
             task.add_task(data["tasks"])
