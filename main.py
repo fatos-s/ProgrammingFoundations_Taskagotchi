@@ -34,7 +34,7 @@ def main():
     data = load_game_data()
     
     # Onboarding: Name coffee buddy on first start if not configured
-    buddy = data.setdefault("taskagochi", {})
+    buddy = data.setdefault("taskagotchi", {})
     if "name" not in buddy or buddy.get("name") == "Bean":
         print("\n--- Welcome to Taskagotchi! ---")
         prompt = "Name your coffee buddy (press Enter for 'Bean'): "

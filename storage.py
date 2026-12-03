@@ -25,7 +25,7 @@ def load_game_data():
     default_state = {
         "username": "Team D",
         "tasks": [],
-        "taskagochi": {
+        "taskagotchi": {
             "name": "Bean",
             "level": 1,
             "experience_points": 0,
