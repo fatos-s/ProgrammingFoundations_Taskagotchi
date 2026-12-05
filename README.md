@@ -269,13 +269,12 @@ Example of the main menu:
   1) Show tasks   2) Add task   3) Finish task (feed!)
   4) Delete task  5) Check on buddy   6) Pet buddy   
   7) Edit task   8) Filter tasks by size   9) Completed tasks
-  0) Save & quit
+  0) Save & quit 10) Reset game
   >
 ```
 
 
 
-### 2. Data Validation
 
 ### 2. Data Validation & Architecture
 
@@ -290,22 +289,22 @@ To satisfy course guidelines on defensive programming while maintaining clean se
 #### A. Interactive Console Validations (`user_input.py`)
 All console prompts are centralized here to prevent uncaught runtime errors and eliminate repetitive `while` loops across task modules:
 
-* **Dynamic Task Size Validation (`input_size`)**:
+* **Dynamic Task Size Validation (`task.py`, using `SIZE_INFO` from `user_input.py`)**:
   * *Original Requirement*: Validate task sizes `S`, `M`, and `L`.
   * *Coaching Implementation*: Following Philip's architecture, sizes and XP/caffeine rewards are mapped inside a central dictionary (`SIZE_INFO`):
     * `S`: Espresso (+10 XP, +10% Caffeine)
     * `M`: Latte (+25 XP, +20% Caffeine)
     * `L`: Frappe (+50 XP, +35% Caffeine)
   
-    Instead of hardcoding comparisons, the console prompt dynamically generates allowed choices (`"/".join(SIZE_INFO.keys())`) and loops with `.strip().upper()`. If new sizes are introduced, the prompt and validation update automatically without touching task logic.
+  The size prompt loops with `.strip().upper()` and checks `if size in SIZE_INFO`, so adding a new size only means adding one entry to the dictionary.
 
 * **Defensive Number Input (`ask_number`)**:
   * *Original Requirement*: Prevent the application from crashing when non-numeric inputs are entered for menu or task selection.
-  * *Implementation*: Replaces direct `int(input())` calls with a loop using `.isdigit()` and boundary checks (`min_val <= num <= max_val`). Gracefully catches invalid characters, negative numbers, or empty Enter keystrokes, reprompting the user without raising a `ValueError`.
+  * *Implementation*: Converts the input with `int()` inside a `try/except ValueError` loop and checks `min_val <= number <= max_val`. Letters, empty input or out-of-range numbers print a message and ask again instead of crashing.
 
-* **Task Title Sanitization (`input_task_title`)**:
+* **Task Title Check (`task.py`)**:
   * *Original Requirement*: Ensure task titles are not blank.
-  * *Implementation*: Validates input using `.strip()`. Rejects empty strings and reprompts with: *"A task with no name? Mysterious. Not allowed."*
+  * *Implementation*: `add_task` uses `.strip()` and rejects empty titles with: *"Task title cannot be empty!"*
 
 * **Non-destructive Edit Prompts (`input_edit_field`)**:
   * *Original Requirement* (US-10): Allow pressing Enter to retain existing title or size.
@@ -316,7 +315,7 @@ All console prompts are centralized here to prevent uncaught runtime errors and 
 #### B. File Persistence Validations (`storage.py`)
 * **Corrupted / Missing Save File Protection**:
   * *Original Requirement*: *"A broken save file does not crash the app."*
-  * *Implementation*: File operations in `load_game_data()` are wrapped in a `try...except (FileNotFoundError, json.JSONDecodeError)` block. If `data/save.json` is missing, damaged, or empty, the application does not crash; it logs a warning, initializes a clean default game template (`tasks: []`, default buddy), and auto-creates the directory structure.
+  * *Implementation*: `load_game_data()` checks `SAVE_FILE.exists()` first; on first run it saves and returns a default state. Reading is wrapped in `try...except (json.JSONDecodeError, OSError)`. If the file is damaged or unreadable, it prints a notice and saves a fresh default state. `save_game_data()` creates the `data/` folder if needed.
 
 ---
 
@@ -325,7 +324,7 @@ All console prompts are centralized here to prevent uncaught runtime errors and 
   * *Original Requirement*: *"Caffeine always stays between 0 and 100."*
   * *Implementation*: 
     * Task completion increases caffeine using `min(100, current + gain)`.
-    * Turn-based decay calculates hours since `last_caffeine` and decreases caffeine using `max(0, current - loss)`.
+    * On startup, `decay_caffeine` counts the full hours since `last_seen` and lowers caffeine by 5% per hour using `max(0, current - loss)`.
 * **Non-empty Task Selection & Task Status**:
   * *Original Requirement*: Disallow selecting, completing, or deleting tasks from an empty list or passing invalid list indices.
   * *Implementation*: `main.py` checks `if not tasks:` before delegating to `task.py`, and operations require valid 1-based indexing mapped cleanly to zero-based Python lists.
@@ -340,25 +339,23 @@ Game progress and application state are continuously persisted to a structured J
 Following the feedback from our coaching session with Philip, the storage architecture incorporates three key design decisions:
 1. **Immediate State Persistence**: Instead of saving only upon exiting (`Option 0`), the application saves immediately after any state-modifying action (adding, editing, completing, or deleting a task). This prevents data loss in the event of an abrupt terminal closure or system crash.
 
-2. **Save File Recovery**: `load_game_data()` in `storage.py` wraps file access inside a `try...except (FileNotFoundError, json.JSONDecodeError)` block. If `data/save.json` is missing or corrupted, the program logs a notice and initializes a clean default template rather than crashing.
+2. **Save File Recovery**: `load_game_data()` in `storage.py` checks if the file exists and wraps reading in a `try...except (json.JSONDecodeError, OSError)` block. If `data/save.json` is missing or corrupted, the program prints a notice and saves a clean default state instead of crashing.
 
-3. **Turn-based Inactivity & Caffeine Decay**: Rather than running background threads or timers, Taskagotchi evaluates time elapsed on startup and user interaction by computing:
+3. **Turn-based Inactivity & Caffeine Decay**: Rather than running background threads or timers, Taskagotchi checks the time elapsed on startup:
    ```python
-   elapsed = datetime.now() - datetime.fromisoformat(taskagotchi["last_caffeine"])
-
+   hours = (now - datetime.fromisoformat(buddy["last_seen"])) // timedelta(hours=1)
+   ```
 **Hierarchical Schema (data/save.json)**
 The JSON structure follows the hierarchical design demonstrated during coaching, separating user credentials, task entities, and virtual companion state:
 {
   "username": "Team D",
   "tasks": [
     {
-      "id": 1,
       "title": "Complete programming project",
       "size": "L",
       "done": false
     },
     {
-      "id": 2,
       "title": "Review lecture slides",
       "size": "S",
       "done": true
@@ -369,12 +366,11 @@ The JSON structure follows the hierarchical design demonstrated during coaching,
     "level": 1,
     "experience_points": 75,
     "caffeine": 50,
-    "last_caffeine": "2026-11-17T12:00:00"
+    "last_seen": "2026-11-17T12:00:00"
   }
 }   
 **Field Specifications:**
 tasks (List of Dictionaries):
-id (int): Sequential task identifier.
 title (str): Sanitized task description.
 size (str): Drink category mapped to SIZE_INFO (S, M, L,).
 done (bool): Boolean flag indicating completion status (false for open, true for completed).
@@ -383,7 +379,7 @@ name (str): Companion nickname.
 level (int): Current level, calculated using level * 50 XP thresholds.
 experience_points (int): Cumulative XP gained from completed tasks.
 caffeine (int): Energy meter clamped between 0 and 100.
-last_caffeine (str): ISO-formatted timestamp (YYYY-MM-DDTHH:MM:SS) tracking the most recent feeding or interaction.
+last_seen (str): ISO timestamp of the last time the program started, used to calculate caffeine decay.
 
 ## Implementation
 
@@ -399,9 +395,8 @@ last_caffeine (str): ISO-formatted timestamp (YYYY-MM-DDTHH:MM:SS) tracking the 
 taskagotchi/
 ├── main.py          # Entry point: main menu loop and app orchestration
 ├── task.py          # Task management logic (add, list, edit, delete, complete)
-├── user_input.py    # Centralized input collection & dynamic validation (sizes, dates, numbers)
+├── user_input.py    # Centralized input collection & validation (SIZE_INFO, numbers)
 ├── buddy_logic.py   # Buddy stats, moods, ASCII art, reactions, XP, levels and caffeine decay
-├── progress.py      # XP formulas, level progression, and caffeine decay
 ├── storage.py       # JSON file persistence (load and save)
 ├── data/
 │   └── save.json    # Created automatically on first run
@@ -423,11 +418,10 @@ taskagotchi/
 ### Libraries Used
 
 - `json`: Used to save and load tasks and buddy data in `data/save.json`.
-- `os`: Used to check if the save file exists.
+- `pathlib`: Used to build the save file path and create the `data/` folder.
+- `sys`: Used to exit the program cleanly on "Save & quit".
 - `random`: Used to pick a random reaction line for the buddy.
-- `datetime`: Used to store the time of the last visit and calculate the caffeine decay.
-
-These libraries are part of the Python standard library, so no external installation is required.
+- `datetime`: `datetime` stores the last start time; `timedelta` counts the full hours for the caffeine decay.
 
 
 ## Team & Contributions
