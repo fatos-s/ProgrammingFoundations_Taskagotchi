@@ -118,10 +118,21 @@ def show_completed_tasks(tasks):
 
     matching_tasks = [task for task in tasks if task["done"]]
 
+    print("\n--- Your Completed Tasks ---")
+
     if not matching_tasks:
-        print("No completed tasks yet. Time to get some coffee")
+        print("No completed tasks yet. Time to get some coffee!")
 
     else:
-        for number, task in enumerate(matching_tasks, start=1):
-                    size_info = SIZE_INFO[task["size"]]
-                    print(f"{number}. {task['title']}  ({size_info['name']}, +{size_info['xp']} XP)")
+        for task in matching_tasks:
+            size_info = SIZE_INFO[task["size"]]
+            print(f"[x] {task['title']}  ({size_info['name']}, +{size_info['xp']} XP)")
+
+        if(len(matching_tasks) == 1):
+            word = "Task"
+        else:
+            word = "Tasks"  
+
+        total_completed_xp = sum([SIZE_INFO[task["size"]]["xp"] for task in matching_tasks])
+                                  
+        print(f"\nTotal completed: {len(matching_tasks)} {word} ({total_completed_xp} XP earned)")
