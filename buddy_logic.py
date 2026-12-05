@@ -2,6 +2,19 @@
 from user_input import SIZE_INFO, ask_number
 from task import show_tasks
 import random
+from datetime import datetime,timedelta
+
+CAFFEINE_LOSS_PER_HOUR = 5
+
+def decay_caffeine(buddy):
+    last = datetime.fromisoformat(buddy["last_caffeine"])
+    hours = (datetime.now() - last) // timedelta(hours=1)
+    if hours >= 1:
+        old = buddy["caffeine"]
+        buddy["caffeine"] = max(0, old - hours * CAFFEINE_LOSS_PER_HOUR)
+        print(f"While you were away, {buddy['name']} lost {old - buddy['caffeine']}% caffeine.")
+    buddy["last_caffeine"] = datetime.now().isoformat()
+
 
 
 def feed_buddy(buddy, size):
@@ -216,5 +229,3 @@ def add_experience(buddy_dict, xp_to_add):
 
 if __name__ == "__main__":
     print('test')  
-
-
