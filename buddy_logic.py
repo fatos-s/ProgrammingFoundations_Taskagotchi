@@ -72,11 +72,24 @@ def finish_task(tasks, buddy):
 # US-05: Buddy mood and appearance
 
 FACES = {
-    "hyper": ">w<",
-    "happy": "^_^",
-    "sleepy": "-_-",
-    "sad": ";_;"
+    "hyper": """
+|☆▽☆|_ )
+\\____/
+""",
+    "happy": """
+| ^o^ |_ )
+\\____/
+""",
+    "sleepy": """
+| -.- |_ )
+\\____/
+""",
+    "sad": """
+| ._. |_ )
+\\____/
+"""
 }
+
 
 
 def get_mood(caffeine):
