@@ -1,9 +1,4 @@
-# Task sizes and their corresponding coffee names and XP
-SIZE_INFO = {
-    "S": {"name": "Espresso", "xp": 10},
-    "M": {"name": "Latte", "xp": 25},
-    "L": {"name": "Frappe", "xp": 50}
-}
+from user_input import SIZE_INFO
 
 
 def add_task(tasks):
