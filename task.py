@@ -97,19 +97,17 @@ def edit_task(tasks):
         if not task["done"]
     ]
     if not open_tasks:
-            print("No open tasks to edit.")
-            return
+        print("No open tasks to edit.")
+        return
 
     show_tasks(tasks)
 
     while True:
         try:
-            number = int(
-                input("Enter task number to edit (0 to cancel): ")
-            )
+            number = int(input("Enter task number to edit (0 to cancel): "))
 
             if number == 0:
-                print("edit cancelled.")
+                print("Edit cancelled.")
                 return
 
             if 1 <= number <= len(open_tasks):
@@ -118,6 +116,18 @@ def edit_task(tasks):
 
                 if new_title:
                     task_to_edit["title"] = new_title
+
+                while True:
+                    new_xp_size = input("Enter new task size: ").strip().upper()                
+                    
+                    if not new_xp_size:
+                        break
+
+                    if new_xp_size in SIZE_INFO:
+                        task_to_edit["size"] = new_xp_size
+                        break
+
+                    print("Invalid size. Please choose S, M or L.")
                 
                 return
 
