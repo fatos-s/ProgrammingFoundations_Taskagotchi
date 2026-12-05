@@ -4,7 +4,7 @@ storage.py - JSON data management for Taskagotchi.
 loading of game state using JSON files,
 ensuring application state survives between sessions.
 """
-
+from datetime import datetime
 import json
 from pathlib import Path
 
@@ -29,7 +29,7 @@ def load_game_data():
             "level": 1,
             "experience_points": 0,
             "caffeine": 50,
-            "last_caffeine": "2026-11-26T12:00:00"
+            "last_seen": datetime.now().isoformat()
         }
     }
 
@@ -62,10 +62,9 @@ def get_default_state():
             "level": 1,
             "experience_points": 0,
             "caffeine": 50,
-            "last_caffeine": "2026-11-26T12:00:00",
+            "last_seen": datetime.now().isoformat(),
         },
     }
-
 
 def reset_game_data():
     """Write save.json with a fresh default state."""

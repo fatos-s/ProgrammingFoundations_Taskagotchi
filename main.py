@@ -7,7 +7,7 @@ interactive menu navigation, and module dispatching.
 
 import sys
 import task
-from buddy_logic import finish_task, show_buddy, greet_buddy, pet_buddy
+from buddy_logic import finish_task, show_buddy, greet_buddy, pet_buddy, decay_caffeine
 from storage import load_game_data, save_game_data, reset_game_data
 from user_input import ask_number
 
@@ -47,7 +47,7 @@ def main():
     print("\nStarting Taskagotchi...")
     data = load_game_data()
     buddy = run_onboarding(data)
-   
+    decay_caffeine(buddy)
     
     # Using .get() to avoid a KeyError when a dictionary key is missing
     username = data.get("username", "Team D")

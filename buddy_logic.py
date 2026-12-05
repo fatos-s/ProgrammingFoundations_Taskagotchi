@@ -7,13 +7,13 @@ from datetime import datetime,timedelta
 CAFFEINE_LOSS_PER_HOUR = 5
 
 def decay_caffeine(buddy):
-    last = datetime.fromisoformat(buddy["last_caffeine"])
+    last = datetime.fromisoformat(buddy["last_seen"])
     hours = (datetime.now() - last) // timedelta(hours=1)
     if hours >= 1:
         old = buddy["caffeine"]
         buddy["caffeine"] = max(0, old - hours * CAFFEINE_LOSS_PER_HOUR)
         print(f"While you were away, {buddy['name']} lost {old - buddy['caffeine']}% caffeine.")
-    buddy["last_caffeine"] = datetime.now().isoformat()
+    buddy["last_seen"] = datetime.now().isoformat()
 
 
 
