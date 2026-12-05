@@ -32,7 +32,7 @@ def print_menu(data):
 def run_onboarding(data):
     """Ask for the buddy's name on a new game and return the buddy."""    
     buddy = data.setdefault("taskagotchi", {})
-    if buddy.get("name", "Bean") == "Bean":
+    if "name" not in buddy:
         print("\n--- Welcome to Taskagotchi! ---")
         prompt = "Name your coffee buddy (press Enter for 'Bean'): "
         chosen_name = input(prompt).strip()

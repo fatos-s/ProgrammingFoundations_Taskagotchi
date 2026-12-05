@@ -26,7 +26,6 @@ def load_game_data():
         "username": "Team D",
         "tasks": [],
         "taskagotchi": {
-            "name": "Bean",
             "level": 1,
             "experience_points": 0,
             "caffeine": 50,
@@ -60,7 +59,6 @@ def get_default_state():
         "username": "Team D",
         "tasks": [],
         "taskagotchi": {
-            "name": "Bean",
             "level": 1,
             "experience_points": 0,
             "caffeine": 50,
