@@ -89,7 +89,7 @@ def main():
             input("\nPress Enter to return to the menu...")
         elif choice == 7:
             print("\n[Option 7] Edit task selected...")
-            # Pending connection: task.edit_task(data)
+            task.edit_task(data["tasks"])
         elif choice == 8:
             print("\n[Option 8] Filter tasks selected...")
             task.filter_tasks_by_size(data["tasks"])
