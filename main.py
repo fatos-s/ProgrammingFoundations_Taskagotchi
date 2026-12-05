@@ -103,7 +103,7 @@ def main():
                 buddy = run_onboarding(data)
                 show_buddy(buddy)
                 greet_buddy(buddy)
-                
+        save_game_data(data)       
                 
           
 
