@@ -283,7 +283,7 @@ To satisfy course guidelines on defensive programming while maintaining clean se
 
 1. **User Input Layer (`user_input.py`)**: Console input collection and before data enters the application.
 2. **Storage Layer (`storage.py`)**: File validation to handle corrupted, missing, or empty JSON files.
-3. **Domain & Progression Logic (`task.py`, `progress.py`)**: Rule-based boundary enforcement (value limits and thresholds).
+3. **Domain & Progression Logic (`task.py`, `buddy_logic.py`)**: Rule-based boundary enforcement (value limits and thresholds).
 
 ---
 
@@ -320,7 +320,7 @@ All console prompts are centralized here to prevent uncaught runtime errors and 
 
 ---
 
-#### C. In-Game State & Value Limits (`progress.py` & `task.py`)
+#### C. In-Game State & Value Limits (`buddy_logic.py` & `task.py`)
 * **Caffeine Clamping (0% to 100%)**:
   * *Original Requirement*: *"Caffeine always stays between 0 and 100."*
   * *Implementation*: 
@@ -400,7 +400,7 @@ taskagotchi/
 ├── main.py          # Entry point: main menu loop and app orchestration
 ├── task.py          # Task management logic (add, list, edit, delete, complete)
 ├── user_input.py    # Centralized input collection & dynamic validation (sizes, dates, numbers)
-├── buddy.py         # Buddy stats, moods, ASCII art, and reactions
+├── buddy_logic.py   # Buddy stats, moods, ASCII art, reactions, XP, levels and caffeine decay
 ├── progress.py      # XP formulas, level progression, and caffeine decay
 ├── storage.py       # JSON file persistence (load and save)
 ├── data/
@@ -437,8 +437,8 @@ Following the course guidelines, each team member is individually responsible fo
 | Member | Module | User Stories | Core Responsibilities |
 | :--- | :--- | :--- | :--- |
 | **Martina Juric** | `task.py` | **US-01, US-02, US-03** | Core task management: add task with size, list open tasks, and delete task. |
-| **Philipp Zoller** | `buddy.py` | **US-04, US-05, US-06** | Virtual companion: complete task / feed buddy, render ASCII art & stat bars, random humorous reactions. |
-| **Federico Janzich** | `progress.py` | **US-07, US-08, US-09** | Progression mechanics: `level * 50` XP formula, multi-level level-ups, evolution milestones, and turn-based caffeine decay. |
+| **Philipp Zoller** | `buddy_logic.py` | **US-04, US-05, US-06** | Virtual companion: complete task / feed buddy, render ASCII art & stat bars, random humorous reactions. |
+| **Federico Janzich** | `buddy_logic.py` | **US-07, US-08, US-09** | Progression mechanics: `level * 50` XP formula, multi-level level-ups, evolution milestones, and turn-based caffeine decay. |
 | **Fatos Sallauka** | `task.py` | **US-10, US-11, US-12** | Extended task operations: edit existing task, filter tasks by size category, and display completed tasks history with total XP. |
 | **Whole Team** | `main.py`, `user_input.py`, `storage.py` | **App Shell & Persistence** | Interactive console menu dispatching, centralized dynamic input validation, and immediate JSON auto-saving. |
 
@@ -451,7 +451,7 @@ Based on direct feedback from our coaching session with Philip:
 - **Single Branch Model**: To minimize merge conflicts in a four-person group, all members contribute directly to the `main` branch rather than maintaining long-lived feature branches.
 - **Sync Before Coding**: Always run `git pull origin main` before starting local work in VS Code to pull your teammates' latest updates.
 - **Continuous & Individual Commits**: Evaluation is strictly tied to verifiable personal GitHub commit activity. Team members must commit and push their respective user stories incrementally rather than dumping code in single large uploads.
-- **Imperative Commit Messages**: Commits must follow professional conventions using clear, imperative descriptions (e.g., `Add dynamic input_size validation in user_input.py` or `Implement XP formula in progress.py`).
+- **Imperative Commit Messages**: Commits must follow professional conventions using clear, imperative descriptions (e.g., `Add dynamic input_size validation in user_input.py` or `Implement XP formula in buddy_logic.py`).
 
 ## License
 
