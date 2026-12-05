@@ -89,6 +89,47 @@ def delete_task(tasks):
         except ValueError:
             print("Please enter a valid number.")
 
+def edit_task(tasks):
+    """US-10: Edit the name or the size of open tasks"""
+
+    open_tasks = [
+        task for task in tasks
+        if not task["done"]
+    ]
+    if not open_tasks:
+            print("No open tasks to edit.")
+            return
+
+    show_tasks(tasks)
+
+    while True:
+        try:
+            number = int(
+                input("Enter task number to edit (0 to cancel): ")
+            )
+
+            if number == 0:
+                print("edit cancelled.")
+                return
+
+            if 1 <= number <= len(open_tasks):
+                task_to_edit = open_tasks[number - 1]
+                new_title = input("Enter new task title: ").strip()
+
+                if new_title:
+                    task_to_edit["title"] = new_title
+                
+                return
+
+            print(
+                f"Please choose between 1 and "
+                f"{len(open_tasks)} (0 to cancel)."
+            )
+
+        except ValueError:
+            print("Please enter a valid number.")
+
+
 def filter_tasks_by_size(tasks):
     """US-11: Filter open tasks by size."""
 
@@ -129,9 +170,9 @@ def show_completed_tasks(tasks):
             print(f"[x] {task['title']}  ({size_info['name']}, +{size_info['xp']} XP)")
 
         if(len(matching_tasks) == 1):
-            word = "Task"
+            word = "task"
         else:
-            word = "Tasks"  
+            word = "tasks"  
 
         total_completed_xp = sum([SIZE_INFO[task["size"]]["xp"] for task in matching_tasks])
                                   
