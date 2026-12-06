@@ -65,8 +65,12 @@ def main():
         if choice == 0:
             print("\nSaving your progress...")
             save_game_data(data)
-            print("Goodbye! See you next coffee break. ☕")
+            print("Goodbye! See you next coffee break.")
+            print("_______zzZ")
+            print("| — o — |_)")
+            print("\\______/")
             sys.exit(0)
+
 
         elif choice == 1:
             print("\n[Option 1] Show tasks selected (connecting to task.py)...")
