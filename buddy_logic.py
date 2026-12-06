@@ -202,10 +202,9 @@ def greet_buddy(buddy):
 def pet_buddy(buddy):
     """US-06: Pet the buddy and display a happy reaction."""
 
-    print("      )  (")
-    print("     _______")
-    print("    | ^_^ |__)")
-    print("    |_______|")
+    print("_______✧")
+    print("| ＾▽＾ |_)")
+    print("\\______/")
 
     say_reaction(buddy, "pet")
 
