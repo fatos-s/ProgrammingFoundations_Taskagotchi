@@ -120,13 +120,14 @@ def show_buddy(buddy):
 
     mood = get_mood(caffeine)
     face = FACES[mood]
+    stage = get_stage(buddy["level"])
 
     print("_______")
     print(face)
     print("\\______/")
 
     print(
-        f"{buddy['name']} - Lv {buddy['level']} "
+        f"{buddy['name']} - Lv {buddy['level']} {stage} "
         f"(mood: {mood})"
     )
 
