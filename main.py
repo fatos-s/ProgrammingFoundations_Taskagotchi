@@ -18,14 +18,15 @@ MENU_WIDTH = 78
 
 def print_menu(data):
     """Display the official Taskagotchi interactive console menu."""
-    print("\n" + "=" * MENU_WIDTH)
-    print("   TASKAGOTCHI".center(MENU_WIDTH))
-    print("      ⛾".center(MENU_WIDTH))
-    print("=" * MENU_WIDTH)
+    
     open_count = task.count_open_tasks(data["tasks"])
     done_count = task.count_completed_tasks(data["tasks"])
-    print(f"Open tasks: {open_count} | Completed: {done_count}"
-          .center(MENU_WIDTH))
+   
+    left = f" TASKAGOTCHI"
+    right = f"Open tasks: {open_count} | Completed: {done_count}"
+    print("\n" + "=" * MENU_WIDTH)
+    print(left + right.rjust(MENU_WIDTH - len(left)))
+
     print("-" * MENU_WIDTH)
     print(f"  {'1) Show tasks':<26} {'2) Add task':<26} "
           f"{'3) Finish task (feed!)':<26}")
