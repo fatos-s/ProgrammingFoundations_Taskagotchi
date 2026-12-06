@@ -19,6 +19,21 @@ def save_game_data(data: dict):
     with open(SAVE_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
 
+def validate_save(data):
+    """Return True if the loaded save has valid data, False otherwise."""
+    # "username" and "name" are optional: main.py reads them with .get()
+    for key in ["tasks", "taskagotchi"]:
+        if key not in data:
+            return False
+    for key in ["level", "experience_points", "caffeine", "last_seen"]:
+        if key not in data["taskagotchi"]:
+            return False
+    try:
+        datetime.fromisoformat(data["taskagotchi"]["last_seen"])
+    except (ValueError, TypeError):
+        return False
+
+    return True
 
 def load_game_data():
     """Load state from data/save.json or return a fresh template if missing or corrupt."""
