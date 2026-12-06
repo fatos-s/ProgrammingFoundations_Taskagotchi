@@ -33,8 +33,7 @@ def print_menu(data):
           f"{'6) Pet buddy':<26}")
     print(f"  {'7) Edit task':<26} {'8) Filter tasks by size':<26} "
           f"{'9) Completed tasks':<26}")
-    print("  0) Save & quit")
-    print(" 10) Reset game")
+    print(f"  {'0) Save & quit:':<25} {'10) Reset game'}")
     print("=" * MENU_WIDTH)
 
 
