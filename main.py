@@ -44,6 +44,7 @@ def run_onboarding(data):
 def main():
     """Main application loop managing game state and user navigation."""
     
+    print("\n" + "=" * MENU_WIDTH)
     print("\nStarting Taskagotchi...")
     data = load_game_data()
     buddy = run_onboarding(data)
