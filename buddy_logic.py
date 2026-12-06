@@ -92,6 +92,23 @@ def get_mood(caffeine):
     else:
         return "sad"
 
+# US-08: Buddy evolution
+
+STAGES = [
+    (1, "Espresso Sprout") , 
+    (3, "Cappuccino Cadet") , 
+    (5, "Latte Legend") , 
+    (8, "Grand Barista")
+]
+
+def get_stage(level):
+    """Return the stage name for the given level"""
+    stage = "Espresso Sprout"
+    for start, name in STAGES:
+        if start <= level:
+            stage = name
+    return stage
+
 
 
 def show_buddy(buddy):
@@ -195,7 +212,8 @@ def pet_buddy(buddy):
 
 def add_experience(buddy_dict, xp_to_add):
     """
-    US-07: Earn XP and level up (while saving extra XP for the next level)
+    US-07 / US 08: Earn XP and level up (while saving extra XP for the next level)
+    and add an evolution message when the stage changes.
     
     Calculates required XP as level * 50 and uses a while loop to
     support multiple consecutive level-ups while carrying over
@@ -207,12 +225,13 @@ def add_experience(buddy_dict, xp_to_add):
         xp_to_add (int): Amount of XP gained from completing a task.
 
     Returns:
-        list[str]: Celebration messages for each level gained.
+        list[str]: Celebration messages for each level gained, 
+        plus an evolution message if the stage changed.
     """
     messages = []
     buddy_dict["experience_points"] += xp_to_add
     buddy_name = buddy_dict.get("name", "Bean")
-
+    old_stage = get_stage(buddy_dict["level"])
     # Keep leveling up as long as there is enough XP
     while True:
         xp_needed = buddy_dict["level"] * 50
@@ -225,6 +244,11 @@ def add_experience(buddy_dict, xp_to_add):
             )
         else:
             break
+    new_stage = get_stage(buddy_dict["level"])
+    if old_stage != new_stage:
+        messages.append(
+            f"*** {buddy_name} evolved into a {new_stage}! ***"
+        )
 
     return messages
 
