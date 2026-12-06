@@ -139,7 +139,6 @@ def edit_task(tasks):
 
                     print("Invalid size. Please choose S, M or L.")
 
-                
                 if old_title != task_to_edit["title"]:
                     print(f"Updated title: '{old_title}' -> '{task_to_edit['title']}'")
 
