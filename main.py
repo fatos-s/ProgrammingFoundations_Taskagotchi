@@ -17,7 +17,7 @@ def print_menu(data):
     """Display the official Taskagotchi interactive console menu."""
     print("\n" + "=" * MENU_WIDTH)
     print("   TASKAGOTCHI".center(MENU_WIDTH))
-    print("    _-ˋ⛾ˊ-_".center(MENU_WIDTH))
+    print("      ⛾".center(MENU_WIDTH))
     print("=" * MENU_WIDTH)
     open_count = task.count_open_tasks(data["tasks"])
     print(f"Open tasks: {open_count}".center(MENU_WIDTH))
