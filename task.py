@@ -46,8 +46,8 @@ def show_tasks(tasks):
         size_info = SIZE_INFO[task["size"]]
 
         print(
-            f"{number}. {task['title']} "
-            f"({size_info['name']}, +{size_info['xp']} XP)"
+            f"{number}. {task['title']} - "
+            f"{size_info['name']} ({task['size']}), +{size_info['xp']} XP"
         )
 
 
@@ -189,8 +189,8 @@ def filter_tasks_by_size(tasks):
         for number, task in enumerate(matching_tasks, start=1):
             size_info = SIZE_INFO[task["size"]]
             print(
-                f"{number}. {task['title']} "
-                f"({size_info['name']}, +{size_info['xp']} XP)"
+                f"{number}. {task['title']} - "
+                f"{size_info['name']} ({task['size']}), +{size_info['xp']} XP"
             )
 
 
@@ -213,8 +213,8 @@ def show_completed_tasks(tasks):
         for task in matching_tasks:
             size_info = SIZE_INFO[task["size"]]
             print(
-                f"[x] {task['title']} "
-                f"({size_info['name']}, +{size_info['xp']} XP)"
+                f"[x] {task['title']} - "
+                f"{size_info['name']} ({task['size']}), +{size_info['xp']} XP"
             )
 
         if (len(matching_tasks) == 1):
