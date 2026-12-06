@@ -7,7 +7,7 @@ interactive menu navigation, and module dispatching.
 
 import sys
 import task
-from buddy_logic import finish_task, show_buddy, greet_buddy, pet_buddy
+from buddy_logic import finish_task, show_buddy, greet_buddy, pet_buddy, decay_caffeine
 from storage import load_game_data, save_game_data, reset_game_data
 from user_input import ask_number
 
@@ -32,7 +32,7 @@ def print_menu(data):
 def run_onboarding(data):
     """Ask for the buddy's name on a new game and return the buddy."""    
     buddy = data.setdefault("taskagotchi", {})
-    if buddy.get("name", "Bean") == "Bean":
+    if "name" not in buddy:
         print("\n--- Welcome to Taskagotchi! ---")
         prompt = "Name your coffee buddy (press Enter for 'Bean'): "
         chosen_name = input(prompt).strip()
@@ -47,7 +47,7 @@ def main():
     print("\nStarting Taskagotchi...")
     data = load_game_data()
     buddy = run_onboarding(data)
-   
+    decay_caffeine(buddy)
     
     # Using .get() to avoid a KeyError when a dictionary key is missing
     username = data.get("username", "Team D")
@@ -89,7 +89,7 @@ def main():
             input("\nPress Enter to return to the menu...")
         elif choice == 7:
             print("\n[Option 7] Edit task selected...")
-            # Pending connection: task.edit_task(data)
+            task.edit_task(data["tasks"])
         elif choice == 8:
             print("\n[Option 8] Filter tasks selected...")
             task.filter_tasks_by_size(data["tasks"])
@@ -103,7 +103,7 @@ def main():
                 buddy = run_onboarding(data)
                 show_buddy(buddy)
                 greet_buddy(buddy)
-                
+        save_game_data(data)       
                 
           
 
