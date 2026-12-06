@@ -72,22 +72,10 @@ def finish_task(tasks, buddy):
 # US-05: Buddy mood and appearance
 
 FACES = {
-    "hyper": """
-|☆▽☆|_ )
-\\____/
-""",
-    "happy": """
-| ^o^ |_ )
-\\____/
-""",
-    "sleepy": """
-| -.- |_ )
-\\____/
-""",
-    "sad": """
-| ._. |_ )
-\\____/
-"""
+    "hyper": "| ☆ ▽ ☆ |_)",
+    "happy": "| ^ o ^ |_)",
+    "sleepy": "| - . - |_)",
+    "sad": "| . _ . |_)"
 }
 
 
@@ -116,10 +104,9 @@ def show_buddy(buddy):
     mood = get_mood(caffeine)
     face = FACES[mood]
 
-    print("      )  (")
-    print("     _______")
-    print(f"    | {face} |__)")
-    print("    |_______|")
+    print("_______")
+    print(face)
+    print("\\______/")
 
     print(
         f"{buddy['name']} - Lv {buddy['level']} "
@@ -128,6 +115,7 @@ def show_buddy(buddy):
 
     print(f"Caffeine [{create_bar(caffeine, 100)}] {caffeine}%")
     print(f"XP       [{create_bar(xp, xp_needed)}] {xp}/{xp_needed}")
+
 
 
 def create_bar(value, maximum):
@@ -241,4 +229,4 @@ def add_experience(buddy_dict, xp_to_add):
     return messages
 
 if __name__ == "__main__":
-    print('test')  
+    print('test')
