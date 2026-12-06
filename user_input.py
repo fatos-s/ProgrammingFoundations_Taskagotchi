@@ -24,3 +24,17 @@ def ask_number(prompt, min_val, max_val):
             print(f"Please enter a number between {min_val} and {max_val}.")
         except ValueError:
             print("Invalid input. Please enter a valid whole number.")
+
+def ask_yes_no(prompt):
+    """
+    Ask the user a yes/no question.
+    Repeats until the user enters 'y' or 'n' and returns the answer.
+    """
+    while True:
+        answer = input(prompt).strip().lower()
+        if answer == "y" or answer == "n":
+            return answer
+        else:
+            print('Please type "y" or "n".')
+      
+

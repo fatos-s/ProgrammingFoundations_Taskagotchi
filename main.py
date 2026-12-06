@@ -9,7 +9,7 @@ import sys
 import task
 from buddy_logic import finish_task, show_buddy, greet_buddy, pet_buddy, decay_caffeine
 from storage import load_game_data, save_game_data, reset_game_data
-from user_input import ask_number
+from user_input import ask_number,ask_yes_no
 
 MENU_WIDTH = 78
 
@@ -99,7 +99,7 @@ def main():
             task.show_completed_tasks(data["tasks"])
             input("\nPress Enter to return to the menu...")
         elif choice == 10:
-            if input("Reset all data? (y/n): ").strip().lower() == "y":
+            if  ask_yes_no("Reset all data? (y/n): ") == "y":
                 data = reset_game_data()
                 buddy = run_onboarding(data)
                 show_buddy(buddy)
