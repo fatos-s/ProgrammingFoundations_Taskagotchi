@@ -13,7 +13,8 @@ def decay_caffeine(buddy):
     if hours >= 1:
         old = buddy["caffeine"]
         buddy["caffeine"] = max(0, old - hours * CAFFEINE_LOSS_PER_HOUR)
-        print(f"While you were away, {buddy['name']} lost {old - buddy['caffeine']}% caffeine.")
+        lost = old - buddy["caffeine"]
+        print(f"While you were away, {buddy['name']} lost {lost}% caffeine.")
     buddy["last_seen"] = datetime.now().isoformat()
 
 
@@ -211,8 +212,8 @@ def pet_buddy(buddy):
 
 def add_experience(buddy_dict, xp_to_add):
     """
-    US-07 / US 08: Earn XP and level up (while saving extra XP for the next level)
-    and add an evolution message when the stage changes.
+    US-07 / US 08: Earn XP and level up (while saving extra XP for the
+    next level) and add an evolution message when the stage changes.
 
     Calculates required XP as level * 50 and uses a while loop to
     support multiple consecutive level-ups while carrying over
