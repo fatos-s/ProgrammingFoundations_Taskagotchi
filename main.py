@@ -7,11 +7,14 @@ interactive menu navigation, and module dispatching.
 
 import sys
 import task
-from buddy_logic import finish_task, show_buddy, greet_buddy, pet_buddy, decay_caffeine
+from buddy_logic import (
+    finish_task, show_buddy, greet_buddy, pet_buddy, decay_caffeine
+)
 from storage import load_game_data, save_game_data, reset_game_data
-from user_input import ask_number,ask_yes_no
+from user_input import ask_number, ask_yes_no
 
 MENU_WIDTH = 78
+
 
 def print_menu(data):
     """Display the official Taskagotchi interactive console menu."""
@@ -22,16 +25,19 @@ def print_menu(data):
     open_count = task.count_open_tasks(data["tasks"])
     print(f"Open tasks: {open_count}".center(MENU_WIDTH))
     print("-" * MENU_WIDTH)
-    print(f"  {'1) Show tasks':<26} {'2) Add task':<26} {'3) Finish task (feed!)':<26}")
-    print(f"  {'4) Delete task':<26} {'5) Check on buddy':<26} {'6) Pet buddy':<26}")
-    print(f"  {'7) Edit task':<26} {'8) Filter tasks by size':<26} {'9) Completed tasks':<26}")
+    print(f"  {'1) Show tasks':<26} {'2) Add task':<26} "
+          f"{'3) Finish task (feed!)':<26}")
+    print(f"  {'4) Delete task':<26} {'5) Check on buddy':<26} "
+          f"{'6) Pet buddy':<26}")
+    print(f"  {'7) Edit task':<26} {'8) Filter tasks by size':<26} "
+          f"{'9) Completed tasks':<26}")
     print("  0) Save & quit")
     print(" 10) Reset game")
     print("=" * MENU_WIDTH)
-    
-    
+
+
 def run_onboarding(data):
-    """Ask for the buddy's name on a new game and return the buddy."""    
+    """Ask for the buddy's name on a new game and return the buddy."""
     buddy = data.setdefault("taskagotchi", {})
     if "name" not in buddy:
         print("\n--- Welcome to Taskagotchi! ---")
@@ -42,23 +48,24 @@ def run_onboarding(data):
         print(f"Awesome! Your buddy is named {buddy['name']}!\n")
     return buddy
 
+
 def main():
     """Main application loop managing game state and user navigation."""
-    
+
     print("\n" + "=" * MENU_WIDTH)
     print("\nStarting Taskagotchi...")
     data = load_game_data()
     buddy = run_onboarding(data)
     decay_caffeine(buddy)
-    
+
     # Using .get() to avoid a KeyError when a dictionary key is missing
     username = data.get("username", "Team D")
     buddy_name = buddy.get("name", "Bean")
-    print(f"Welcome back, {username}! Your buddy {buddy_name} is waiting for you.")
+    print(f"Welcome back, {username}! "
+          f"Your buddy {buddy_name} is waiting for you.")
     show_buddy(buddy)
     greet_buddy(buddy)
 
-    
     while True:
         print_menu(data)
         choice = ask_number("  Select an option (0-10): ", 0, 10)
@@ -72,9 +79,9 @@ def main():
             print("\\______/")
             sys.exit(0)
 
-
         elif choice == 1:
-            print("\n[Option 1] Show tasks selected (connecting to task.py)...")
+            print("\n[Option 1] Show tasks selected "
+                  "(connecting to task.py)...")
             task.show_tasks(data["tasks"])
             input("\nPress Enter to return to the menu...")
         elif choice == 2:
@@ -89,7 +96,7 @@ def main():
         elif choice == 5:
             print("\n--- Your Coffee Buddy ---")
             show_buddy(buddy)
-            input("\nPress Enter to return to the menu...")        
+            input("\nPress Enter to return to the menu...")
         elif choice == 6:
             pet_buddy(buddy)
             input("\nPress Enter to return to the menu...")
@@ -104,15 +111,13 @@ def main():
             task.show_completed_tasks(data["tasks"])
             input("\nPress Enter to return to the menu...")
         elif choice == 10:
-            if  ask_yes_no("Reset all data? (y/n): ") == "y":
+            if ask_yes_no("Reset all data? (y/n): ") == "y":
                 data = reset_game_data()
                 buddy = run_onboarding(data)
                 show_buddy(buddy)
                 greet_buddy(buddy)
-        save_game_data(data)       
-                
-          
+        save_game_data(data)
+
 
 if __name__ == "__main__":
     main()
-

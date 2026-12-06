@@ -2,9 +2,10 @@
 from user_input import SIZE_INFO, ask_number
 from task import show_tasks
 import random
-from datetime import datetime,timedelta
+from datetime import datetime, timedelta
 
 CAFFEINE_LOSS_PER_HOUR = 5
+
 
 def decay_caffeine(buddy):
     last = datetime.fromisoformat(buddy["last_seen"])
@@ -12,9 +13,9 @@ def decay_caffeine(buddy):
     if hours >= 1:
         old = buddy["caffeine"]
         buddy["caffeine"] = max(0, old - hours * CAFFEINE_LOSS_PER_HOUR)
-        print(f"While you were away, {buddy['name']} lost {old - buddy['caffeine']}% caffeine.")
+        lost = old - buddy["caffeine"]
+        print(f"While you were away, {buddy['name']} lost {lost}% caffeine.")
     buddy["last_seen"] = datetime.now().isoformat()
-
 
 
 def feed_buddy(buddy, size):
@@ -36,8 +37,9 @@ def feed_buddy(buddy, size):
 
     for message in messages:
         print(message)
-        
+
     say_reaction(buddy, size)
+
 
 def finish_task(tasks, buddy):
     """US-04: Complete an open task and feed the buddy."""
@@ -68,7 +70,6 @@ def finish_task(tasks, buddy):
     feed_buddy(buddy, task["size"])
 
 
-
 # US-05: Buddy mood and appearance
 
 FACES = {
@@ -77,7 +78,6 @@ FACES = {
     "sleepy": "| - . - |_)",
     "sad": "| . _ . |_)"
 }
-
 
 
 def get_mood(caffeine):
@@ -94,12 +94,14 @@ def get_mood(caffeine):
 
 # US-08: Buddy evolution
 
+
 STAGES = [
-    (1, "Espresso Sprout") , 
-    (3, "Cappuccino Cadet") , 
-    (5, "Latte Legend") , 
+    (1, "Espresso Sprout"),
+    (3, "Cappuccino Cadet"),
+    (5, "Latte Legend"),
     (8, "Grand Barista")
 ]
+
 
 def get_stage(level):
     """Return the stage name for the given level"""
@@ -108,7 +110,6 @@ def get_stage(level):
         if start <= level:
             stage = name
     return stage
-
 
 
 def show_buddy(buddy):
@@ -120,19 +121,19 @@ def show_buddy(buddy):
 
     mood = get_mood(caffeine)
     face = FACES[mood]
+    stage = get_stage(buddy["level"])
 
     print("_______")
     print(face)
     print("\\______/")
 
     print(
-        f"{buddy['name']} - Lv {buddy['level']} "
+        f"{buddy['name']} - Lv {buddy['level']} {stage} "
         f"(mood: {mood})"
     )
 
     print(f"Caffeine [{create_bar(caffeine, 100)}] {caffeine}%")
     print(f"XP       [{create_bar(xp, xp_needed)}] {xp}/{xp_needed}")
-
 
 
 def create_bar(value, maximum):
@@ -191,7 +192,6 @@ def say_reaction(buddy, category):
     print(f'{buddy["name"]} says: "{reaction}"')
 
 
-
 def greet_buddy(buddy):
     """US-06: Greet the user based on the current mood."""
 
@@ -212,9 +212,9 @@ def pet_buddy(buddy):
 
 def add_experience(buddy_dict, xp_to_add):
     """
-    US-07 / US 08: Earn XP and level up (while saving extra XP for the next level)
-    and add an evolution message when the stage changes.
-    
+    US-07 / US 08: Earn XP and level up (while saving extra XP for the
+    next level) and add an evolution message when the stage changes.
+
     Calculates required XP as level * 50 and uses a while loop to
     support multiple consecutive level-ups while carrying over
     remaining XP.
@@ -225,7 +225,7 @@ def add_experience(buddy_dict, xp_to_add):
         xp_to_add (int): Amount of XP gained from completing a task.
 
     Returns:
-        list[str]: Celebration messages for each level gained, 
+        list[str]: Celebration messages for each level gained,
         plus an evolution message if the stage changed.
     """
     messages = []
@@ -251,6 +251,7 @@ def add_experience(buddy_dict, xp_to_add):
         )
 
     return messages
+
 
 if __name__ == "__main__":
     print('test')

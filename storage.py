@@ -19,6 +19,7 @@ def save_game_data(data: dict):
     with open(SAVE_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
 
+
 def validate_save(data):
     """Return True if the loaded save has valid data, False otherwise."""
     # "username" and "name" are optional: main.py reads them with .get()
@@ -35,8 +36,12 @@ def validate_save(data):
 
     return True
 
+
 def load_game_data():
-    """Load state from data/save.json or return a fresh template if missing or corrupt."""
+    """Load state from data/save.json.
+
+    Return a fresh template if missing or corrupt."""
+
     default_state = {
         "username": "Team D",
         "tasks": [],
@@ -48,17 +53,19 @@ def load_game_data():
         }
     }
 
-    # If the file does not exist yet (first run), initialize and save the default state
+    # On first run the file does not exist yet, so initialize
+    # and save the default state
     if not SAVE_FILE.exists():
         save_game_data(default_state)
         return default_state
-    
+
     # Read existing file with error handling
     try:
         with open(SAVE_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
     except (json.JSONDecodeError, OSError):
-        print("Notice: Corrupt or unreadable save file. Initializing fresh state.")
+        print("Notice: Corrupt or unreadable save file. "
+              "Initializing fresh state.")
         save_game_data(default_state)
         return default_state
     if not validate_save(data):
@@ -66,8 +73,10 @@ def load_game_data():
               "Initializing fresh state.")
         save_game_data(default_state)
         return default_state
-    
-    return data       
+
+    return data
+
+
 def get_default_state():
 
     """Return a fresh default game state as a new dictionary.
@@ -85,6 +94,7 @@ def get_default_state():
             "last_seen": datetime.now().isoformat(),
         },
     }
+
 
 def reset_game_data():
     """Write save.json with a fresh default state."""
