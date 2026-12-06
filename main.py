@@ -23,7 +23,9 @@ def print_menu(data):
     print("      ⛾".center(MENU_WIDTH))
     print("=" * MENU_WIDTH)
     open_count = task.count_open_tasks(data["tasks"])
-    print(f"Open tasks: {open_count}".center(MENU_WIDTH))
+    done_count = task.count_completed_tasks(data["tasks"])
+    print(f"Open tasks: {open_count} | Completed: {done_count}"
+          .center(MENU_WIDTH))
     print("-" * MENU_WIDTH)
     print(f"  {'1) Show tasks':<26} {'2) Add task':<26} "
           f"{'3) Finish task (feed!)':<26}")
