@@ -14,7 +14,7 @@ def ask_number(prompt, min_val, max_val):
     Ask the user for an integer within an inclusive range [min_val, max_val].
     Repeats until the user enters a number between min_val and max_val.
     """
-    
+
     while True:
         user_input = input(prompt).strip()
         try:
@@ -24,6 +24,7 @@ def ask_number(prompt, min_val, max_val):
             print(f"Please enter a number between {min_val} and {max_val}.")
         except ValueError:
             print("Invalid input. Please enter a valid whole number.")
+
 
 def ask_yes_no(prompt):
     """
@@ -36,5 +37,3 @@ def ask_yes_no(prompt):
             return answer
         else:
             print('Please type "y" or "n".')
-      
-
