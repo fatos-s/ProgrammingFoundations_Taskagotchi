@@ -140,12 +140,22 @@ def edit_task(tasks):
                     print("Invalid size. Please choose S, M or L.")
 
                 if old_title != task_to_edit["title"]:
-                    print(f"Updated title: '{old_title}' -> '{task_to_edit['title']}'")
+                    print(
+                        f"Updated title: '{old_title}' -> "
+                        f"'{task_to_edit['title']}'"
+                    )
 
                 if old_xp_size != task_to_edit["size"]:
-                    print(f"Updated size: '{SIZE_INFO[old_xp_size]['name']} ({old_xp_size})' -> '{SIZE_INFO[task_to_edit['size']]['name']} ({task_to_edit['size']})'")
+                    old_size_name = SIZE_INFO[old_xp_size]["name"]
+                    current_size = task_to_edit["size"]
+                    new_size_name = SIZE_INFO[current_size]["name"]
+                    print(
+                        f"Updated size: '{old_size_name} ({old_xp_size})' "
+                        f"-> '{new_size_name} ({current_size})'"
+                    )
 
-                if old_title == task_to_edit["title"] and old_xp_size == task_to_edit["size"]:
+                if (old_title == task_to_edit["title"]
+                        and old_xp_size == task_to_edit["size"]):
                     print("\nSame task, same taste. Nothing changed.")
                 return
 
@@ -168,14 +178,20 @@ def filter_tasks_by_size(tasks):
             break
         print("Invalid size. Please choose S, M or L.")
 
-    matching_tasks = [task for task in tasks if not task["done"] and task["size"] == size]
+    matching_tasks = [
+        task for task in tasks
+        if not task["done"] and task["size"] == size
+    ]
 
     if not matching_tasks:
         print(f"No open {SIZE_INFO[size]['name']} ({size}) tasks found.")
     else:
         for number, task in enumerate(matching_tasks, start=1):
             size_info = SIZE_INFO[task["size"]]
-            print(f"{number}. {task['title']}  ({size_info['name']}, +{size_info['xp']} XP)")
+            print(
+                f"{number}. {task['title']} "
+                f"({size_info['name']}, +{size_info['xp']} XP)"
+            )
 
 
 def count_open_tasks(tasks):
@@ -196,13 +212,21 @@ def show_completed_tasks(tasks):
     else:
         for task in matching_tasks:
             size_info = SIZE_INFO[task["size"]]
-            print(f"[x] {task['title']}  ({size_info['name']}, +{size_info['xp']} XP)")
+            print(
+                f"[x] {task['title']} "
+                f"({size_info['name']}, +{size_info['xp']} XP)"
+            )
 
         if (len(matching_tasks) == 1):
             word = "task"
         else:
             word = "tasks"
 
-        total_completed_xp = sum([SIZE_INFO[task["size"]]["xp"] for task in matching_tasks])
+        total_completed_xp = sum(
+            [SIZE_INFO[task["size"]]["xp"] for task in matching_tasks]
+        )
 
-        print(f"\nTotal completed: {len(matching_tasks)} {word} ({total_completed_xp} XP earned)")
+        print(
+            f"\nTotal completed: {len(matching_tasks)} {word} "
+            f"({total_completed_xp} XP earned)"
+        )
