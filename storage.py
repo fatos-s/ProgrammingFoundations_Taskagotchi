@@ -56,13 +56,18 @@ def load_game_data():
     # Read existing file with error handling
     try:
         with open(SAVE_FILE, "r", encoding="utf-8") as f:
-            return json.load(f)
+            data = json.load(f)
     except (json.JSONDecodeError, OSError):
         print("Notice: Corrupt or unreadable save file. Initializing fresh state.")
         save_game_data(default_state)
         return default_state
-
-
+    if not validate_save(data):
+        print("Notice: Your buddy looks strange in the save file. "
+              "Initializing fresh state.")
+        save_game_data(default_state)
+        return default_state
+    
+    return data       
 def get_default_state():
 
     """Return a fresh default game state as a new dictionary.
